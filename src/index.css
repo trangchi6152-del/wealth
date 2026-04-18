@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-base: var(--bg-color);
+  --color-card: var(--surface-bg);
+  --color-border: var(--border-color);
+  --color-main: var(--text-main);
+  --color-dim: var(--text-dim);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-light);
+  
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  :root {
+    /* Editorial x Geometric (Dark) - Terminal Default */
+    --bg-color: #050505;
+    --surface-bg: #0c0c0c;
+    --border-color: #222222;
+    --text-main: #f0f0f0;
+    --text-dim: #888888;
+    --text-muted: #555555;
+    --accent: #F27D26; /* Editorial Warm Orange */
+    --accent-light: rgba(242, 125, 38, 0.15);
+  }
+
+  :root[data-theme="blueprint"] {
+    /* Editorial x Geometric (Light Paper) */
+    --bg-color: #e4e3e0;
+    --surface-bg: #f5f2ed;
+    --border-color: #c8c5c0;
+    --text-main: #141414;
+    --text-dim: #666666;
+    --text-muted: #999999;
+    --accent: #D44D20;
+    --accent-light: rgba(212, 77, 32, 0.1);
+  }
+
+  :root[data-theme="cyberpunk"] {
+    /* Cyberpunk Night City High Contrast */
+    --bg-color: #0d0e15;
+    --surface-bg: #151821;
+    --border-color: #3b4358;
+    --text-main: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-muted: #475569;
+    --accent: #fcee0a; /* Cyberpunk Yellow */
+    --accent-light: rgba(252, 238, 10, 0.15);
+  }
+
+  :root[data-theme="synthwave"] {
+    /* 80s Retrowave */
+    --bg-color: #241734;
+    --surface-bg: #2d1b4e;
+    --border-color: #4a2b7d;
+    --text-main: #ffffff;
+    --text-dim: #b08dd6;
+    --text-muted: #7246a8;
+    --accent: #ff2a6d; /* Neon Pink */
+    --accent-light: rgba(255, 42, 109, 0.2);
+  }
+
+  :root[data-theme="monochrome"] {
+    /* Pure Brutalist B&W */
+    --bg-color: #000000;
+    --surface-bg: #000000;
+    --border-color: #ffffff;
+    --text-main: #ffffff;
+    --text-dim: #cccccc;
+    --text-muted: #666666;
+    --accent: #ffffff; 
+    --accent-light: rgba(255, 255, 255, 0.2);
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-main);
+    font-family: var(--font-sans);
+    @apply transition-colors duration-300 ease-in-out antialiased;
+  }
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-size: 60px 60px;
+    background-image: 
+      linear-gradient(to right, color-mix(in srgb, var(--color-border) 40%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-border) 40%, transparent) 1px, transparent 1px);
+  }
+
+  .glass-panel {
+    background: color-mix(in srgb, var(--color-card) 65%, transparent);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
+    50% { transform: translateY(-20px) scale(1.05); opacity: 0.8; }
+  }
+  .animate-blob {
+    animation: float-slow 15s ease-in-out infinite;
+  }
+
+  @keyframes marquee-x {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee-x 40s linear infinite;
+  }
+
+  @keyframes grid-pan {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+  .animate-grid-pan {
+    animation: grid-pan 5s linear infinite;
+  }
+}
